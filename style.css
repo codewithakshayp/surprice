@@ -1,0 +1,245 @@
+/* ---------- RESET & GLOBAL ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      /* background: linear-gradient(145deg, #ffe9ec 0%, #ffd9df 100%); */
+      background: radial-gradient(circle at 10% 30%, #fff4f5, #ffe7eb);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+font-size: 72px;
+font-weight: 400;
+line-height: 72px;
+color: rgb(17, 24, 39);
+      /* font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; */
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    /* ---------- MAIN CONTAINER (CARD) ---------- */
+    .valentine-container {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    section{
+        margin-bottom: 10px;
+    }
+
+    /* ---------- CUTE SECTION CARD ---------- */
+    .valentine-card {
+      background-color: rgba(255, 248, 250, 0.85);
+      backdrop-filter: blur(4px);
+      background: #fff9fb;
+      border-radius: 42px 42px 48px 48px;
+      box-shadow: 
+        0 20px 30px -10px rgba(244, 114, 131, 0.18),
+        0 8px 16px rgba(250, 200, 210, 0.24),
+        0 2px 6px rgba(255, 215, 220, 0.3);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      border: 1px solid rgba(255, 235, 238, 0.6);
+      transition: all 0.2s ease;
+    }
+
+    /* ---------- H1 – SWEET & MODERN ---------- */
+    .valentine-title {
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #b3415c;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 3px rgba(255, 220, 225, 0.3);
+      word-break: break-word;
+    }
+
+    /* ---------- CUTE IMAGE (REPLACE WITH YOUR IMAGE) ---------- */
+    .cute-img-wrapper {
+      margin: 1.4rem 0 1.8rem;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .valentine-img {
+      max-width: 300px;
+      width: 90%;
+      height: auto;
+      display: block;
+      border-radius: 32px;
+      box-shadow: 0 12px 22px rgba(237, 195, 150, 0.2);
+      border: 4px solid #dd879b;
+      transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+      object-fit: cover;
+      aspect-ratio: 736 / 736; /* Adjust based on your image */
+    }
+
+    .valentine-img:hover {
+      transform: scale(1.02) rotate(0.5deg);
+      box-shadow: 0 18px 28px rgba(237, 130, 150, 0.25);
+    }
+
+    /* ---------- BUTTON CONTAINER ---------- */
+    .button-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      margin-top: 0.8rem;
+      margin-bottom: 0.3rem;
+      width: 100%;
+    }
+
+    /* ---------- BUTTON STYLES ---------- */
+    .btn {
+      border: none;
+      background: white;
+      font-size: 1.6rem;
+      font-weight: 600;
+      padding: 0.9rem 2.4rem;
+      min-width: 140px;
+      border-radius: 60px;
+      letter-spacing: 1.2px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      box-shadow: 0 10px 14px -8px rgba(200, 100, 120, 0.22);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.2;
+      color: white;
+    }
+
+    .btn-yes {
+      background: linear-gradient(155deg, #ff8da1, #ff7a8b);
+      box-shadow: 0 8px 0 #bc4e5e, 0 12px 22px #ffb6c190;
+      border: 1px solid #ffe7ea;
+    }
+
+    .btn-yes:hover {
+      background: linear-gradient(155deg, #ffa5b5, #ff8a9c);
+      box-shadow: 0 6px 0 #a33d4b, 0 14px 22px #fbaab3;
+      transform: translateY(-3px);
+    }
+
+    .btn-yes:active {
+      transform: translateY(4px);
+      box-shadow: 0 4px 0 #a33d4b, 0 10px 18px #fba0ab;
+    }
+
+    .btn-no {
+      background: #ffe2e7;
+      color: #ac4f5e;
+      border: 1.5px solid #ffd2d8;
+      box-shadow: 0 8px 0 #dbb6bb, 0 10px 18px #efc2c870;
+      font-weight: 600;
+    }
+
+    .btn-no:hover {
+            background: #fdfdfd;
+            border-color: #ddd;
+            color: #555;
+            /* A subtle "shake" hinting rejection isn't an option :) */
+            animation: shake 0.4s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            75% { transform: translateX(5px) rotate(2deg); }
+        }
+
+
+    /* ---------- DECORATIVE FOOTER ---------- */
+    .valentine-card::after {
+      content: "🍓 ✦ ˖⁺‧₊˚  ♡  ˚₊‧⁺˖ ✦ 🍰";
+      display: block;
+      font-size: 1.1rem;
+      letter-spacing: 6px;
+      color: #dd879b;
+      opacity: 0.75;
+      margin-top: 1.4rem;
+      border-top: 1.5px dashed #fec5ce;
+      padding-top: 1.4rem;
+      width: 80%;
+      font-weight: 400;
+      text-shadow: 0 1px 2px white;
+    }
+
+    .valentine-card {
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 2rem;
+    }
+
+    .valentine-card::before {
+      content: "";
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, #ffd9de 0%, transparent 80%);
+      opacity: 0.5;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .valentine-title, .cute-img-wrapper, .button-group, .valentine-card::after {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media screen and (max-width: 550px) {
+      .valentine-card {
+        padding: 2rem 1.5rem;
+        border-radius: 36px;
+      }
+      .valentine-title {
+        font-size: 1.9rem;
+      }
+      .btn {
+        font-size: 1.4rem;
+        padding: 0.8rem 1.6rem;
+        min-width: 130px;
+      }
+      .button-group {
+        gap: 1.2rem;
+      }
+    }
+
+    @media screen and (max-width: 420px) {
+      .valentine-title {
+        font-size: 1.7rem;
+      }
+      .btn {
+        font-size: 1.3rem;
+        padding: 0.8rem 1.2rem;
+        min-width: 120px;
+      }
+      .button-group {
+        flex-direction: column;
+        gap: 1rem;
+        width: 100%;
+      }
+      .btn {
+        width: 80%;
+        max-width: 240px;
+      }
+    }
+    

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Letter · Secret Envelope</title>
+  <style>
+    /* ==========================================
+       HEART BACKGROUND ANIMATION - FLOATING HEARTS
+       ========================================== */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffd9e2, #ffb6c1);
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ===== HEART BACKGROUND - FLOATING ANIMATION ===== */
+    .heart-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0.6;
+      color: #ff4d6d;
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.3);
+      animation: floatUp 8s linear infinite;
+      bottom: -50px;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    /* Slow heartbeat animation for background */
+    @keyframes slowHeartbeat {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.01); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.01); }
+      100% { transform: scale(1); }
+    }
+
+    body {
+      animation: slowHeartbeat 4s ease-in-out infinite;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .envelope-container {
+      position: relative;
+      z-index: 10;
+      max-width: 600px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== LIFafa / ENVELOPE DESIGN - CLOSED BY DEFAULT ===== */
+    .envelope-card {
+      background: transparent;
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .envelope-wrapper {
+      background: #fde4e8;
+      background-image: url("https://i.pinimg.com/736x/27/3e/f5/273ef5da3788fd465cce4da346121c2b.jpg");
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size:cover;
+      border-radius: 20px 20px 40px 40px;
+      box-shadow: 
+        0 20px 30px rgba(180, 70, 90, 0.25),
+        0 0 0 2px #fff9fb,
+        0 0 0 5px #ffccd5;
+      padding: 2rem 1.5rem;
+      position: relative;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 5px solid #000000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* Initially closed - message hidden */
+    }
+
+    /* ===== ENVELOPE FLAP - CLOSED STATE ===== */
+    .envelope-wrapper::before {
+      content: "📨";  /* Closed envelope emoji */
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%) rotate(0deg);
+      font-size: 3.5rem;
+      color: #ff8da1;
+      text-shadow: 0 8px 12px rgba(200, 80, 100, 0.3);
+      transition: all 0.4s ease;
+      z-index: 30;
+    }
+
+    /* ===== ENVELOPE SEAL - CLOSED STATE ===== */
+    .envelope-wrapper::after {
+      content: "🔴";  /* Red seal - closed */
+      position: absolute;
+      bottom: 20px;
+      right: 30px;
+      font-size: 1.8rem;
+      opacity: 0.8;
+      filter: drop-shadow(0 6px 8px rgba(200, 70, 90, 0.3));
+      transition: all 0.3s ease;
+    }
+
+    /* ===== LOVE MESSAGE - HIDDEN BY DEFAULT (CLOSED ENVELOPE) ===== */
+    .love-message {
+      background: #fff5f7;
+      padding: 1.5rem 1.8rem;
+      border-radius: 30px 30px 30px 30px;
+      box-shadow: inset 0 2px 10px #ffd9df;
+      color: #9d3f53;
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      border: 3px solid white;
+      word-break: break-word;
+      letter-spacing: 1px;
+      line-height: 1.4;
+      /* IMPORTANT - Initially hidden (closed envelope) */
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.4s ease;
+      pointer-events: none;
+      max-width: 100%;
+    }
+
+    /* ===== HOVER EFFECT - ENVELOPE OPENS ===== */
+    .envelope-wrapper:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 
+        0 30px 40px rgba(180, 70, 90, 0.35),
+        0 0 0 2px #ffffff,
+        0 0 0 8px #ffe0e5;
+      background: #ffe9ed;
+    }
+
+    /* Flap opens - hover pe */
+    .envelope-wrapper:hover::before {
+      content: "💌";  /* Open envelope emoji */
+      transform: translateX(-50%) rotate(180deg) scale(1.2);
+      top: -30px;
+    }
+
+    /* Seal changes - hover pe */
+    .envelope-wrapper:hover::after {
+      content: "❤️";  /* Heart seal - opened */
+      transform: scale(1.3) rotate(10deg);
+      opacity: 1;
+      right: 35px;
+      bottom: 25px;
+    }
+
+    /* ===== MESSAGE REVEAL - ONLY ON HOVER ===== */
+    .envelope-wrapper:hover .love-message {
+      opacity: 1 !important;
+      transform: scale(1) !important;
+      background: #fff9fb;
+      box-shadow: 
+        inset 0 2px 15px #ffc9d0,
+        0 15px 0 #c27a86,
+        0 20px 30px rgba(150, 60, 80, 0.25);
+      color: #802d40;
+    }
+
+    /* ===== SECRET MESSAGE TEXT ===== */
+    .love-message span {
+      display: block;
+      margin-top: 10px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #b35f6b;
+    }
+
+    /* ===== ROMANTIC NOTE - HOVER INSTRUCTION ===== */
+    .romantic-note {
+      margin-top: 2rem;
+      color: #b35f6b;
+      font-size: 1.1rem;
+      font-weight: 500;
+      text-shadow: 0 2px 5px #ffe0e5;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(5px);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      animation: glow 2s infinite;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 5px #ffb6c1; }
+      50% { box-shadow: 0 0 20px #ff8da1; }
+      100% { box-shadow: 0 0 5px #ffb6c1; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 550px) {
+      .envelope-wrapper {
+        padding: 1.8rem 1.2rem;
+      }
+      
+      .love-message {
+        font-size: 1.2rem;
+        padding: 1.2rem 1rem;
+      }
+      
+      .envelope-wrapper::before {
+        font-size: 3rem;
+        top: -15px;
+      }
+    }
+
+    /* Close button */
+    .close-btn {
+      margin-top: 2rem;
+      color: white;
+      background: #ff8da1;
+      padding: 0.7rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 6px 0 #b35f6b;
+      transition: 0.2s;
+      border: 1px solid white;
+      display: inline-block;
+    }
+
+    .close-btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 0 #8f3a4a;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEART BACKGROUND - FLOATING ANIMATION -->
+  <div class="heart-bg">
+    <div class="heart" style="left: 5%; animation-delay: 0s;">❤️</div>
+    <div class="heart" style="left: 15%; animation-delay: 1s; font-size: 1.8rem;">🧡</div>
+    <div class="heart" style="left: 25%; animation-delay: 2.5s;">❤️</div>
+    <div class="heart" style="left: 35%; animation-delay: 0.5s; font-size: 2rem;">💖</div>
+    <div class="heart" style="left: 45%; animation-delay: 3s;">❤️</div>
+    <div class="heart" style="left: 55%; animation-delay: 1.8s; font-size: 1.6rem;">💗</div>
+    <div class="heart" style="left: 65%; animation-delay: 0.2s;">❤️</div>
+    <div class="heart" style="left: 75%; animation-delay: 2.2s; font-size: 2.2rem;">💘</div>
+    <div class="heart" style="left: 85%; animation-delay: 1.2s;">❤️</div>
+    <div class="heart" style="left: 95%; animation-delay: 3.5s; font-size: 1.7rem;">💕</div>
+    <div class="heart" style="left: 10%; animation-delay: 4s;">❤️</div>
+    <div class="heart" style="left: 20%; animation-delay: 4.8s;">💓</div>
+    <div class="heart" style="left: 30%; animation-delay: 5.3s;">❤️</div>
+    <div class="heart" style="left: 40%; animation-delay: 6s;">💞</div>
+    <div class="heart" style="left: 50%; animation-delay: 7s;">❤️</div>
+    <div class="heart" style="left: 60%; animation-delay: 5.7s;">💝</div>
+  </div>
+
+  <!-- MAIN ENVELOPE CONTAINER -->
+  <div class="envelope-container">
+    
+    <!-- ENVELOPE CARD - CLOSED BY DEFAULT, OPENS ON HOVER -->
+    <div class="envelope-card">
+      <div class="envelope-wrapper">
+        
+        <!-- SECRET MESSAGE - HIDDEN UNTIL HOVER -->
+        <div class="love-message">
+          💌<br>
+          "you are the most<br>important person in my life"<br>
+          ❤️
+          <span>— Seenu❤️Lilly —</span>
+        </div>
+        
+      </div>
+    </div>
+    
+    <!-- INSTRUCTION - HOVER TO OPEN -->
+    <div  class="romantic-note">
+      ✨ ✉️ Le...Tera Valentine's day wala gift🎁✨
+    </div>
+    
+    <!-- CLOSE BUTTON -->
+    <a href="thoughts.html" class="close-btn">kuch khwaishein</a>
+  </div>
+</body>
+</html>

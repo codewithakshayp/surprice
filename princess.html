@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+  <title>Princess Treatment · Fixed Overflow</title>
+  
+  <style>
+    /* ==========================================
+       MAIN STYLES - COMMON FOR ALL CARDS
+       ========================================== */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at 10% 30%, #fff4f5, #ffe7eb);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.5rem;
+      line-height: 1.5;
+    }
+
+    .princess-container {
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .princess-card {
+      background: #fffcf9;
+      border-radius: 56px;
+      box-shadow: 0 25px 40px -12px rgba(188, 96, 106, 0.25);
+      padding: 3rem 2.5rem;
+      border: 2px solid rgba(255, 235, 238, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .royal-heading {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #a53f50;
+      text-shadow: 0 4px 8px #fedce0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .royal-heading span {
+      background: linear-gradient(145deg, #ffdae0, #ffe9ed);
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 2.2rem;
+      box-shadow: 0 6px 0 #e9b6bc;
+    }
+
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem 1.8rem;
+      margin-top: 3rem;
+      margin-bottom: 1.5rem;
+      width: 100%;
+    }
+
+    /* ===== FIXED ENVELOPE - NO OVERFLOW ===== */
+    .envelope {
+      background: #ffe4e9;
+      border-radius: 24px 24px 30px 30px;
+      box-shadow: 0 15px 20px -10px rgba(190, 90, 100, 0.18);
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 0.95 / 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.2rem 0.8rem 1.2rem;
+      border: 2px solid #fffcfc;
+      transition: all 0.3s ease;
+      /* IMPORTANT - Overflow hidden! */
+      overflow: hidden !important;
+    }
+
+    .envelope:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 26px -12px #d68e99;
+    }
+
+    .envelope::before {
+      content: "✉️";
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2.1rem;
+      opacity: 0.9;
+      filter: drop-shadow(0 6px 4px rgba(200, 120, 130, 0.2));
+      transition: transform 0.25s ease;
+      z-index: 5;
+    }
+
+    .envelope:active::before {
+      transform: translateX(-50%) rotate(8deg) scale(1.1);
+      content: "💌";
+    }
+
+    /* ===== FIXED MESSAGE - PROPER SIZING ===== */
+    .message {
+      background: #fff6f9;
+      width: 100%;
+      padding: 0.8rem 0.5rem;
+      border-radius: 20px 10px 20px 20px;
+      box-shadow: inset 0 1px 6px #ffd5dc, 0 5px 0 #e6b2bb;
+      color: #6d3340;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      border: 1px solid white;
+      z-index: 10;
+      position: relative;
+      margin-top: auto;
+    }
+
+    .preview-text {
+      font-weight: 600;
+      color: #712e3f;
+      font-size: 0.9rem;
+    }
+
+    .hidden-part {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.85rem;
+      color: #951f41;
+      background: #ffe9ee;
+      padding: 5px 8px;
+      border-radius: 20px;
+      font-weight: 590;
+    }
+
+    .envelope:active .hidden-part {
+      display: block;
+    }
+
+    /* ===== FIXED IMAGE CONTAINERS - SCALED PROPERLY ===== */
+    .card1-image, .card2-image, .card3-image, 
+    .card4-image, .card5-image, .card6-image {
+      display: none;
+      width: 100%;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 20;
+      /* Ensure images don't overflow */
+      max-height: 140px;
+      overflow: hidden;
+    }
+
+    /* ==========================================
+       CARD 1 - MORNING WHISPER (POLAROID) - FIXED
+       ========================================== */
+
+    .card1-image {
+      text-align: center;
+    
+    }
+
+    .card1-polaroid {
+      background: white;
+      padding: 8px 8px 15px 8px;
+      border-radius: 6px 6px 10px 10px;
+      box-shadow: 0 10px 18px rgba(150, 80, 90, 0.2);
+      transform: rotate(-2deg);
+      display: inline-block;
+      transition: transform 0.3s ease;
+      max-width: 100%;
+    }
+
+    .card1-polaroid img {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid #ffe0e5;
+    }
+
+    .card1-date {
+      font-family: 'Courier New', cursive;
+      font-size: 0.65rem;
+      color: #a55363;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    .card1-polaroid:hover {
+      transform: rotate(-1deg) scale(1.02);
+    }
+
+    .envelope:active .card1-image {
+      display: block !important;
+      animation: card1SlideUp 0.3s ease;
+    }
+
+    @keyframes card1SlideUp {
+      0% { transform: translateY(15px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ==========================================
+       CARD 2 - ROYAL DATE (VINTAGE FRAME) - FIXED
+       ========================================== */
+
+    .card2-image {
+      text-align: center;
+    }
+
+    .card2-vintage-frame {
+      background: linear-gradient(145deg, #d4af37, #b8860b);
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 10px 18px rgba(180, 130, 50, 0.25);
+      display: inline-block;
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .card2-inner-border {
+      border: 2px solid #f9e076;
+      border-radius: 8px;
+      padding: 2px;
+      background: #2c1e1e;
+    }
+
+    .card2-vintage-frame img {
+      width: 75px;
+      height: 75px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #fff3cd;
+    }
+
+    .card2-crown-seal {
+      position: absolute;
+      bottom: -6px;
+      right: -6px;
+      background: #ffd700;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border: 2px solid white;
+    }
+
+    .card2-royal-text {
+      color: #8b5a2b;
+      margin-top: 6px;
+      font-weight: bold;
+      text-shadow: 1px 1px 0 #ffefc0;
+      font-size: 0.8rem;
+    }
+
+    .envelope:active .card2-image {
+      display: block !important;
+      animation: card2GlowPulse 0.4s;
+    }
+
+    @keyframes card2GlowPulse {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================
+       CARD 3 - PAMPER RITUAL (WATERCOLOR) - FIXED
+       ========================================== */
+
+    .card3-image {
+      text-align: center;
+    }
+
+    .card3-watercolor {
+      background: radial-gradient(circle at 30% 30%, #ffdbdb, #ffe0e8);
+      padding: 10px 10px 8px 10px;
+      border-radius: 50% 40% 50% 40% / 40% 50% 50% 40%;
+      box-shadow: 0 10px 18px rgba(200, 120, 140, 0.2);
+      display: inline-block;
+      border: 2px dashed #ffa5b0;
+      transition: all 0.3s ease;
+    }
+
+    .card3-watercolor img {
+      width: 75px;
+      height: 75px;
+      border-radius: 50% 40% 50% 40% / 40% 50% 40% 50%;
+      object-fit: cover;
+      display: block;
+      border: 3px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .card3-label {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      background: linear-gradient(145deg, #ffb7c5, #ffa5b5);
+      color: white;
+      padding: 4px 14px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: 600;
+      box-shadow: 0 4px 0 #c06a7a;
+      transform: rotate(1deg);
+    }
+
+    .envelope:active .card3-image {
+      display: block !important;
+      animation: card3FadeSplash 0.4s;
+    }
+
+    @keyframes card3FadeSplash {
+      0% { transform: scale(0.8) rotate(-3deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+
+    /* ==========================================
+       CARD 4 - SECRET LETTER (TORN EDGE) - FIXED
+       ========================================== */
+
+    .card4-image {
+      text-align: center;
+    }
+
+    .card4-old-letter {
+      background: #fcf3e0;
+      padding: 8px 8px 6px 8px;
+      border-radius: 15px 5px 15px 5px;
+      box-shadow: 0 10px 18px rgba(160, 100, 80, 0.18);
+      display: inline-block;
+      position: relative;
+      border: 1px solid #eaceb0;
+      transform: rotate(-1deg);
+      transition: all 0.3s ease;
+    }
+
+    .card4-tape {
+      position: absolute;
+      top: -4px;
+      left: 15px;
+      width: 35px;
+      height: 12px;
+      background: rgba(255, 255, 200, 0.6);
+      border-radius: 2px;
+      transform: rotate(-8deg);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .card4-old-letter img {
+      width: 70px;
+      height: 70px;
+      border-radius: 12px 2px 12px 2px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #dfc2a2;
+      filter: sepia(0.2) contrast(0.95);
+    }
+
+    .card4-signature {
+      font-family: 'Brush Script MT', cursive;
+      color: #7a4e3a;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      border-top: 1px dashed #c2a184;
+      padding-top: 4px;
+    }
+
+    .card4-footer {
+      margin-top: 6px;
+      color: #976b54;
+      font-style: italic;
+      font-size: 0.8rem;
+    }
+
+    .envelope:active .card4-image {
+      display: block !important;
+      animation: card4OldReveal 0.35s;
+    }
+
+    @keyframes card4OldReveal {
+      0% { transform: skew(3deg, 1deg); opacity: 0; }
+      100% { transform: skew(0); opacity: 1; }
+    }
+
+    /* ==========================================
+       CARD 5 - YOUR FAVORITE (HEART SHAPE) - FIXED
+       ========================================== */
+
+    .card5-image {
+      text-align: center;
+    }
+
+    .card5-heart-frame {
+      background: #ffcfd5;
+      padding: 8px;
+      border-radius: 25px 25px 30px 30px;
+      box-shadow: 0 12px 20px rgba(220, 100, 130, 0.25);
+      display: inline-block;
+      border: 3px dotted white;
+      transition: all 0.3s ease;
+    }
+
+    .card5-heart-clip {
+      clip-path: path('M 40 12 C 24 0, 0 16, 20 36 L 40 56 L 60 36 C 80 16, 56 0, 40 12 Z');
+      width: 75px;
+      height: 70px;
+      margin: 0 auto;
+    }
+
+    .card5-heart-clip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card5-badges {
+      margin-top: 6px;
+      display: flex;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .card5-badge-pink {
+      background: #ff90a0;
+      color: white;
+      padding: 3px 10px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: bold;
+    }
+
+    .card5-badge-light {
+      background: #ffb6c1;
+      color: #823a46;
+      padding: 3px 10px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+    }
+
+    .envelope:active .card5-image {
+      display: block !important;
+      animation: card5Heartbeat 0.4s;
+    }
+
+    @keyframes card5Heartbeat {
+      0% { transform: scale(0.85); opacity: 0; }
+      50% { transform: scale(1.05); opacity: 0.8; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================
+       CARD 6 - ALWAYS YOURS (FILM STRIP) - FIXED
+       ========================================== */
+
+    .card6-image {
+      text-align: center;
+    }
+
+    .card6-film-strip {
+      background: #2b2b2b;
+      padding: 5px 5px 12px 5px;
+      border-radius: 10px;
+      display: inline-block;
+      box-shadow: 0 12px 18px rgba(80, 50, 60, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .card6-film-holes {
+      display: flex;
+      justify-content: space-around;
+      margin-bottom: 4px;
+    }
+
+    .card6-hole {
+      width: 6px;
+      height: 6px;
+      background: #5a5a5a;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .card6-film-strip img {
+      width: 80px;
+      height: 80px;
+      border-radius: 4px;
+      object-fit: cover;
+      display: block;
+      border: 2px solid white;
+    }
+
+    .card6-film-text {
+      color: #ffdae0;
+      font-family: 'Courier New', monospace;
+      font-size: 0.55rem;
+      margin-top: 6px;
+      text-align: left;
+      padding-left: 4px;
+      letter-spacing: 1.5px;
+    }
+
+    .card6-badge {
+      margin-top: 6px;
+      color: #964b5a;
+      font-weight: 600;
+      background: #ffecf0;
+      padding: 2px 12px;
+      border-radius: 40px;
+      display: inline-block;
+      font-size: 0.75rem;
+    }
+
+    .envelope:active .card6-image {
+      display: block !important;
+      animation: card6ShutterClick 0.25s;
+    }
+
+    @keyframes card6ShutterClick {
+      0% { transform: scale(0.95); opacity: 0.5; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* ==========================================
+       RESPONSIVE DESIGN - FIXED
+       ========================================== */
+
+    @media screen and (max-width: 850px) {
+      .envelope-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.8rem;
+      }
+      .royal-heading {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media screen and (max-width: 550px) {
+      .princess-card {
+        padding: 2rem 1.5rem;
+      }
+      .envelope-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 320px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .royal-heading {
+        font-size: 2rem;
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      /* Mobile ke liye aur chhoti images */
+      .card1-polaroid img {
+        width: 70px;
+        height: 70px;
+      }
+      .card2-vintage-frame img {
+        width: 65px;
+        height: 65px;
+      }
+      .card3-watercolor img {
+        width: 65px;
+        height: 65px;
+      }
+      .card4-old-letter img {
+        width: 60px;
+        height: 60px;
+      }
+      .card5-heart-clip {
+        width: 65px;
+        height: 60px;
+      }
+      .card6-film-strip img {
+        width: 70px;
+        height: 70px;
+      }
+    }
+
+    /* Decorative Elements */
+    .princess-card::after {
+      content: "✨👑✨";
+      display: block;
+      margin-top: 1.2rem;
+      font-size: 1.4rem;
+      opacity: 0.5;
+      letter-spacing: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="princess-container">
+    <div class="princess-card">
+      
+      <!-- Romantic Heading -->
+      <h1 class="royal-heading">
+        <span>👸🏼</span> Welcome My Princess <span>❤️</span>
+      </h1>
+      <p style="color: #b16a74; font-size: 1.15rem; margin-top: 0.3rem; letter-spacing: 0.3px;">
+        you deserve the softest love
+      </p>
+
+      <!-- 6 CARDS GRID - NO OVERFLOW! -->
+      <div class="envelope-grid">
+        
+        <!-- ===== CARD 1 - MORNING WHISPER ===== -->
+        <div class="envelope" style="background: #ffe9e6;">
+          <div class="card1-image">
+            <div class="card1-polaroid">
+              <img  src="https://i.pinimg.com/736x/34/a9/cb/34a9cb21cdc2ca3d6b470ee95a73e6eb.jpg" alt="Morning Rose">
+              <div class="card1-date">🌸 14 FEB 2026 🌸</div>
+            </div>
+          </div>
+          <div class="message">
+            <span class="preview-text">💗 morning whisper</span>
+            <span class="hidden-part">"You wake up to roses & warm tea, my princess."</span>
+          </div>
+        </div>
+
+        <!-- ===== CARD 2 - ROYAL DATE ===== -->
+        <div class="envelope" style="background: #ffe3e9;">
+          <div class="card2-image">
+            <div class="card2-vintage-frame">
+              <div class="card2-inner-border">
+                <img  src="https://i.pinimg.com/736x/33/2a/59/332a590e53999b67970a74101c77ac28.jpg" alt="Royal Date">
+              </div>
+              <div class="card2-crown-seal">👑</div>
+            </div>
+            <div class="card2-royal-text">✦ Me Tera Hoon NA ✦</div>
+          </div>
+          <div class="message">
+            <span class="preview-text">👑To kya Lagta hai Apko</span>
+            <span class="hidden-part">"Humare pyaar ka izhaar kesa laga😁"</span>
+          </div>
+        </div>
+
+        <!-- ===== CARD 3 - PAMPER RITUAL ===== -->
+        <div class="envelope" style="background: #ffe3e0;">
+          <div class="card3-image">
+            <div class="card3-watercolor">
+              <img src="https://i.pinimg.com/736x/01/28/d8/0128d83f1cb4eb55974dc9ab25902b09.jpg" alt="Pamper Ritual">
+            </div>
+            <div class="card3-label">🛁 lagta hai..mene jyada bol diya </div>
+          </div>
+          <div class="message">
+            <span class="preview-text">🛁 When Fight</span>
+            <span class="hidden-part">"Jab madam ji hadd se jyada chilla deti hai mujh pe"</span>
+          </div>
+        </div>
+
+        <!-- ===== CARD 4 - SECRET LETTER ===== -->
+        <div class="envelope" style="background: #ffe6ec;">
+          <div class="card4-image">
+            <div class="card4-old-letter">
+              <div class="card4-tape"></div>
+              <img src="https://i.pinimg.com/1200x/ee/68/f5/ee68f535d64a771718cc021e3a99a908.jpg" alt="Secret Letter">
+              <div class="card4-signature">✎ koi ni</div>
+            </div>
+            <div class="card4-footer">💌 Le......me</div>
+          </div>
+          <div class="message">
+            <span class="preview-text">🍓 After fight</span>
+            <span class="hidden-part">"madam ji : mene jyada bol diya sorry"</span>
+          </div>
+        </div>
+
+        <!-- ===== CARD 5 - YOUR FAVORITE ===== -->
+        <div class="envelope" style="background: #ffe1e4;">
+          <div class="card5-image">
+            <div class="card5-heart-frame">
+              <div class="card5-heart-clip">
+                <img src="https://i.pinimg.com/736x/e6/52/52/e65252c70cb9f004b97ce0f522611c19.jpg" alt="Sweetheart">
+              </div>
+            </div>
+            <div class="card5-badges">
+              <span class="card5-badge-pink">🍬</span>
+              <span class="card5-badge-light">sweetheart</span>
+              <span class="card5-badge-pink">🍭</span>
+            </div>
+          </div>
+          <div class="message">
+            <span class="preview-text">🎀my periority🎀</span>
+            <span class="hidden-part">"Meko to princess Treatment madam-ji deti hai"</span>
+          </div>
+        </div>
+
+        <!-- ===== CARD 6 - ALWAYS YOURS ===== -->
+        <div class="envelope" style="background: #ffe8eb;">
+          <div class="card6-image">
+            <div class="card6-film-strip">
+              <div class="card6-film-holes">
+                <span class="card6-hole"></span>
+                <span class="card6-hole"></span>
+                <span class="card6-hole"></span>
+              </div>
+              <img src="https://i.pinimg.com/736x/17/a4/78/17a478343feb10a2b4d6853e6c5d0883.jpg" alt="Forever">
+              <!-- <div class="card6-film-text">📸 4EVA · PRINCESS</div> -->
+            </div>
+            <div class="card6-badge">⚡ kese daba ki rakhti mujhe</div>
+          </div>
+          <div class="message">
+            <span class="preview-text">💝 Age me Mein bada hu</span>
+            <span class="hidden-part">"BUt relationship me meri madam ji ko dekho"</span>
+          </div>
+        </div>
+      </div>
+      <!-- ------------------------------------------------------------------------------------------------------------------ -->
+       <!-- 👑 ROMANTIC BUTTON - YANHA KON CLICK KAREGA - ENVELOP PAGE KHULEGA -->
+<a href="envelop.html" 
+   target="_blank"
+   style="
+     display: inline-block;
+     background: linear-gradient(145deg, #ff8da1, #ff7a8b);
+     color: white;
+     font-size: 1.3rem;
+     font-weight: 700;
+     padding: 0.9rem 2.5rem;
+     border-radius: 60px;
+     text-decoration: none;
+     box-shadow: 0 10px 0 #b3415c, 0 15px 25px rgba(180, 70, 90, 0.3);
+     border: 2px solid #ffe7ea;
+     letter-spacing: 2px;
+     margin-top: 1.5rem;
+     transition: all 0.2s ease;
+     transform: translateY(0);
+   "
+   onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 12px 0 #8f3a4a, 0 20px 30px rgba(180,70,90,0.4)';"
+   onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 10px 0 #b3415c, 0 15px 25px rgba(180,70,90,0.3)';"
+>
+   🧐 yanha kon click karega
+</a>
+      <!-- ------------------------------------------------------------------------------------------------------------------ -->
+      <!-- Instruction -->
+      <div style="font-size: 0.9rem; color: #b35f6b; background: #ffeef0; padding: 0.5rem 1.6rem; border-radius: 50px; margin-top: 0.5rem; box-shadow: inset 0 1px 6px #ffe0e4; margin-top: 35px;">
+        ✨ 💌Ye tha apke liye Uphaar ✨
+      </div>
+    </div>
+  </div>
+</body>
+</html>

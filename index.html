@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+  <title>Valentine's Day · Will you be mine?</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="valentine-container">
+    <section class="valentine-card">
+      <h1 class="valentine-title">
+        Will you be my Valentine?
+      </h1>
+
+      <!-- IMAGE SECTION – REPLACE THE src URL WITH YOUR IMAGE LINK -->
+      <div class="cute-img-wrapper">
+        <img 
+          class="valentine-img" 
+          src="https://i.pinimg.com/736x/34/a9/cb/34a9cb21cdc2ca3d6b470ee95a73e6eb.jpg" 
+          alt="Cute romantic Valentine illustration"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="button-group">
+        <button  onclick="location.href='princess.html'" class="btn btn-yes">Yes</button>
+        <button id="btnNo" class="btn btn-no">No</button>
+      </div>
+    </section>
+  </div>
+  <script>
+    let btnNo = document.getElementById("btnNo");
+    btnNo.addEventListener("click", ()=>{
+      alert("nhi bhai esa mat kar")
+    })
+  </script>
+</body>
+</html>

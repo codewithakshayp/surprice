@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thoughts · For You</title>
+  <style>
+    /* ==========================================
+       SIMPLE CLEAN UI - SOFT ROMANTIC
+       ========================================== */
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fff0f3, #ffe4e8);
+      font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .thoughts-container {
+      max-width: 1000px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    /* ===== HEADING ===== */
+    .title {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .title h1 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: #b3415c;
+      letter-spacing: 2px;
+      margin-bottom: 0.3rem;
+    }
+
+    .title p {
+      color: #c06a7a;
+      font-size: 1.1rem;
+      font-weight: 400;
+    }
+
+    /* ===== IMAGE GRID - SIMPLE 3 COLUMNS ===== */
+    .image-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      width: 100%;
+      margin: 1rem 0;
+    }
+
+    /* ===== IMAGE CARD - CLEAN & SIMPLE ===== */
+    .image-card {
+      background: white;
+      border-radius: 20px;
+      padding: 1rem 1rem 1.2rem;
+      box-shadow: 0 8px 20px rgba(180, 70, 90, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: all 0.25s ease;
+      border: 1px solid #ffe0e5;
+    }
+
+    .image-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 30px rgba(180, 70, 90, 0.15);
+    }
+
+    /* ===== IMAGE STYLE ===== */
+    .thought-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 3px solid #fff5f7;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    /* ===== IMAGE CAPTION ===== */
+    .image-caption {
+      margin-top: 0.8rem;
+      color: #9d3f53;
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: center;
+      background: #fff6f8;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      width: 100%;
+    }
+
+    /* ===== QUOTE CARD - SIMPLE ===== */
+    .quote-card {
+      background: white;
+      border-radius: 30px;
+      padding: 2rem 2.5rem;
+      margin-top: 0.5rem;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(180, 70, 90, 0.08);
+      border: 1px solid #ffd9df;
+    }
+
+    .quote-text {
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #802d40;
+      line-height: 1.5;
+      letter-spacing: 0.5px;
+    }
+
+    .quote-author {
+      margin-top: 1rem;
+      color: #b35f6b;
+      font-size: 1rem;
+      font-style: italic;
+    }
+
+    /* ===== SIMPLE BUTTON ===== */
+    .back-btn {
+      margin-top: 0.5rem;
+      display: inline-block;
+      background: #ff8da1;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 5px 0 #b35f6b;
+      border: 1px solid white;
+      letter-spacing: 1px;
+      transition: 0.15s;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 0 #8f3a4a;
+    }
+
+    .back-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 #8f3a4a;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media screen and (max-width: 800px) {
+      .image-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+      }
+      
+      .title h1 {
+        font-size: 2rem;
+      }
+    }
+
+    @media screen and (max-width: 550px) {
+      .image-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        max-width: 350px;
+      }
+      
+      .title h1 {
+        font-size: 1.8rem;
+      }
+      
+      .quote-text {
+        font-size: 1.3rem;
+      }
+      
+      .quote-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="thoughts-container">
+    
+    <!-- SIMPLE HEADING -->
+    <div class="title">
+      <h1>💭 kuch khwaishein</h1>
+      <p>for my favourite person</p>
+    </div>
+
+    <!-- IMAGE GRID - 3 IMAGES -->
+    <!-- 🔴 YAHAN APNI PINTEREST IMAGE LINKS PASTE KARO 🔴 -->
+    <div class="image-grid">
+      
+      <!-- IMAGE 1 -->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/8c/81/c7/8c81c7ce2c3b6c80680b32294010b2f7.jpg" 
+          alt="thought 1"
+          
+        >
+        <div class="image-caption">
+          💕 you are my dream
+        </div>
+      </div>
+      
+      <!-- IMAGE 2 -->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/29/b1/02/29b102f46513d680c555a2af02d9848d.jpg" 
+          alt="thought 2"
+         
+        >
+        <div class="image-caption">
+          👸🏼 madam ji
+        </div>
+      </div>
+      
+      <!-- IMAGE 3 -->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/c0/7c/f5/c07cf5626a49706a22227c86ad95a597.jpg" 
+          alt="thought 3"
+          
+        >
+        <div class="image-caption">
+          💗 forever yours
+        </div>
+      </div>
+
+      <!-- IMAGE 4 -->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/4f/22/4b/4f224bcc6f69c4cf9d2bcfabdb209cc1.jpg" 
+          alt="thought 3"
+          
+        >
+        <div class="image-caption">
+          💗 forever yours
+        </div>
+      </div>
+
+      <!-- IMAGE 5 -->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/47/0c/f8/470cf8fd9069aa40e15c552881299563.jpg" 
+          alt="thought 3"
+          
+        >
+        <div class="image-caption">
+          💗 forever yours
+        </div>
+      </div>
+
+      <!-- IMAGE 6-->
+      <div class="image-card">
+        <img 
+          class="thought-image" 
+          src="https://i.pinimg.com/736x/1c/e9/fd/1ce9fd958731f5a97800ba6fecb1e28d.jpg" 
+          alt="thought 3"
+          
+        >
+        <div class="image-caption">
+          💗 forever yours
+        </div>
+      </div>
+      
+    </div>
+
+    <!-- SIMPLE QUOTE CARD -->
+    <div class="quote-card">
+      <div class="quote-text">
+        "तुमसे मिलना मेरी किस्मत थी,<br>तुमपे ठहरना मेरा प्रेम...💕"
+      </div>
+      <div class="quote-author">
+        — Tum Mein Aur Sawan ka Somvaar ❤️
+      </div>
+    </div>
+
+    <!-- BACK BUTTON -->
+    <a href="final.html" class="back-btn">
+      💌 click karo madam
+    </a>
+    
+  </div>
+</body>
+</html>

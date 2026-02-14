@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Forever</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        :root {
+            --soft-pink: #ffe4e9;
+            --deep-pink: #f0426e;
+            --glass-bg: rgba(255, 255, 255, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--soft-pink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* --- Shared Card Style --- */
+        .main-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            padding: 2.5rem 1.5rem;
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px rgba(240, 66, 110, 0.15);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            z-index: 10;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            color: var(--deep-pink);
+            margin-bottom: 1rem;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .question {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            line-height: 1.3;
+            color: #3d1a23;
+            margin-bottom: 2rem;
+        }
+
+        .btn-forever, .btn-sath {
+            background: var(--deep-pink);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 99px;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-forever:hover, .btn-sath:hover {
+            background: #d6335c;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(240, 66, 110, 0.3);
+        }
+
+        /* --- Success Card Specifics --- */
+        #success-card {
+            display: none;
+        }
+
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .final-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+
+        .final-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: #3d1a23;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card" id="proposal-card">
+        <span class="material-icons heart-icon">favorite</span>
+        <h1 class="question">
+            So will you make this the beginning of our forever?
+        </h1>
+        <button class="btn-forever" onclick="celebrate()">
+            Yes, I will! <span class="material-icons">favorite</span>
+        </button>
+    </div>
+
+    <div class="main-card" id="success-card">
+        <div class="image-container">
+            <img src="https://i.pinimg.com/736x/44/48/b8/4448b822c9e54cb24a9301b44945f4ff.jpg" class="final-image" alt="Romantic Moment">
+        </div>
+        <h2 class="final-text">bus yaha tak sath chahiye</h2>
+        
+        <button class="btn-sath" onclick="finalStep()">
+            Chalo sath <span class="material-icons">auto_awesome</span>
+        </button>
+    </div>
+
+    <script>
+        function celebrate() {
+            document.getElementById('proposal-card').style.display = 'none';
+            document.getElementById('success-card').style.display = 'block';
+        }
+
+        function finalStep() {
+            // Button par click hone ke baad ka action
+            alert("Hamesha ke liye... ❤️");
+            window.location.href="index.html"
+            // Optional: Aap yahan koi music play kar sakte hain ya redirect kar sakte hain
+        }
+    </script>
+
+</body>
+</html>
